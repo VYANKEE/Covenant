@@ -1,0 +1,19 @@
+# scikit-learn and xgboost are constrained to the versions the model was
+# trained with. XGBoost serialises its booster in a version-specific binary
+# format, and it is not forward or backward compatible across minor versions:
+# a mismatched reader fails with 'input stream corrupted'. The booster in
+# model/credit_risk_model.pkl was written by xgboost 3.2.0, so that is pinned
+# exactly. Retraining on a newer xgboost means bumping this pin to match.
+#
+# Everything else floats so pip can resolve wheels for whichever Python you
+# are on (3.10 - 3.13 all work).
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+pydantic>=2.10,<3
+joblib>=1.4
+numpy>=1.26,<3
+pandas>=2.2
+scikit-learn==1.6.1
+xgboost==3.2.0
+httpx>=0.28
+pytest>=8.3

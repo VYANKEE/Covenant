@@ -1,0 +1,241 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 90;
+  color: var(--text-on-ink);
+  transition: background-color 0.4s var(--ease-out), border-color 0.4s var(--ease-out),
+    color 0.3s var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+
+.nav--solid {
+  background: rgba(10, 15, 28, 0.78);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--rule-on-ink);
+  color: var(--text-on-ink);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 68px;
+}
+
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: inherit;
+}
+
+.nav__mark {
+  width: 12px;
+  height: 12px;
+  background: var(--brand);
+  border-radius: 3px;
+}
+
+.nav--solid .nav__mark {
+  background: var(--brand);
+}
+
+.nav__word {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+
+.nav__links {
+  display: none;
+  gap: 1.8rem;
+}
+
+.nav__link {
+  position: relative;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: inherit;
+  opacity: 0.72;
+  transition: opacity 0.25s var(--ease-out);
+  padding-block: 0.4rem;
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--brand);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.nav__link:hover,
+.nav__link.is-active {
+  opacity: 1;
+}
+
+.nav__link:hover::after,
+.nav__link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav__right {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.nav__status {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.65;
+}
+
+.nav__status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.nav__status--live i {
+  background: var(--moss);
+  box-shadow: 0 0 0 0 rgba(31, 138, 92, 0.5);
+  animation: navPulse 2.6s infinite;
+}
+
+.nav__status--degraded i {
+  background: var(--amber);
+}
+.nav__status--offline i {
+  background: var(--signal);
+}
+
+@keyframes navPulse {
+  70% {
+    box-shadow: 0 0 0 8px rgba(31, 138, 92, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(31, 138, 92, 0);
+  }
+}
+
+.nav__cta {
+  display: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  transition: transform 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+
+.nav__cta:hover {
+  background: var(--brand-600);
+  transform: translateY(-1px);
+}
+
+.nav__burger {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  color: inherit;
+}
+
+.nav__burger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.35s var(--ease-out), opacity 0.2s linear;
+}
+
+.nav__burger.is-open span:first-child {
+  transform: translateY(3.75px) rotate(45deg);
+}
+.nav__burger.is-open span:last-child {
+  transform: translateY(-3.75px) rotate(-45deg);
+}
+
+.nav__progress {
+  height: 2px;
+  background: transparent;
+}
+
+.nav__progress i {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.nav__sheet {
+  position: fixed;
+  inset: 68px 0 0 0;
+  background: var(--ink-900);
+  color: var(--text-on-ink);
+  padding: clamp(1.5rem, 6vw, 3rem) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.5s var(--ease-inout), opacity 0.3s linear;
+}
+
+.nav__sheet.is-open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav__sheet button {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  text-align: left;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--rule-on-ink);
+}
+
+.nav__sheet-cta {
+  margin-top: 1.4rem;
+  border-bottom: 0 !important;
+  color: var(--brand) !important;
+}
+
+@media (min-width: 1080px) {
+  .nav__links {
+    display: flex;
+  }
+  .nav__status {
+    display: inline-flex;
+  }
+  .nav__cta {
+    display: inline-flex;
+  }
+  .nav__burger {
+    display: none;
+  }
+  .nav__inner {
+    height: 78px;
+  }
+  .nav__sheet {
+    display: none;
+  }
+}

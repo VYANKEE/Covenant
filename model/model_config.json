@@ -1,0 +1,23 @@
+{
+  "feature_order": [
+    "RevolvingUtilizationOfUnsecuredLines",
+    "age",
+    "NumberOfTime30-59DaysPastDueNotWorse",
+    "DebtRatio",
+    "MonthlyIncome",
+    "NumberOfOpenCreditLinesAndLoans",
+    "NumberOfTimes90DaysLate",
+    "NumberRealEstateLoansOrLines",
+    "NumberOfTime60-89DaysPastDueNotWorse",
+    "NumberOfDependents"
+  ],
+  "approve_threshold": 0.034999999999999996,
+  "reject_threshold": 0.06999999999999999,
+  "income_median": 5400.0,
+  "dependents_mode": 0.0,
+  "cost_fn": 0.6,
+  "cost_fp": 0.05,
+  "test_auc": 0.8595892848613105,
+  "test_pr_auc": 0.3925617982302225,
+  "test_ks": 0.5621164738390901
+}
