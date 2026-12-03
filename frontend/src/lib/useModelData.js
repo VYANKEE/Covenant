@@ -14,12 +14,29 @@ export function useModelData() {
     metrics: null,
     metricsMessage: null,
     error: null,
+    waking: false,
   })
 
   const load = useCallback(async () => {
-    setState((prev) => ({ ...prev, status: 'loading', error: null }))
+    setState((prev) => ({ ...prev, status: 'loading', error: null, waking: false }))
+    // If the API has not answered within a few seconds, it is most likely
+    // waking from sleep on the free hosting tier; tell the visitor instead of
+    // showing empty numbers.
+    const wakeTimer = setTimeout(() => {
+      setState((prev) => (prev.status === 'loading' ? { ...prev, waking: true } : prev))
+    }, 2500)
     try {
-      const health = await api.health()
+      let health
+      for (let attempt = 1; ; attempt += 1) {
+        try {
+          health = await api.health()
+          break
+        } catch (err) {
+          const retryable = err.code === 'timeout' || err.code === 'network_unreachable'
+          if (!retryable || attempt >= 3) throw err
+          setState((prev) => ({ ...prev, waking: true }))
+        }
+      }
       const model = await api.model()
 
       let metrics = null
@@ -42,6 +59,7 @@ export function useModelData() {
         metrics,
         metricsMessage,
         error: null,
+        waking: false,
       })
     } catch (error) {
       setState({
@@ -51,7 +69,10 @@ export function useModelData() {
         metrics: null,
         metricsMessage: null,
         error,
+        waking: false,
       })
+    } finally {
+      clearTimeout(wakeTimer)
     }
   }, [])
 

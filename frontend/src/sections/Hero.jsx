@@ -6,7 +6,7 @@ import { RiskGauge } from '../components/charts/RiskGauge'
 const FIELD_ORDER = ['age', 'MonthlyIncome', 'DebtRatio', 'NumberOfOpenCreditLinesAndLoans']
 
 function shortValue(spec) {
-  if (spec.kind === 'currency') return `₹${Number(spec.default).toLocaleString('en-US')}`
+  if (spec.kind === 'currency') return `$${Number(spec.default).toLocaleString('en-US')}`
   if (spec.kind === 'ratio') return Number(spec.default).toFixed(2)
   return String(Math.round(Number(spec.default)))
 }

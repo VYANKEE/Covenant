@@ -20,7 +20,7 @@ import './styles/sections.css'
 
 export default function App() {
   const lenisRef = useRef(null)
-  const { status, health, model, metrics, metricsMessage, error, reload } = useModelData()
+  const { status, health, model, metrics, metricsMessage, error, waking, reload } = useModelData()
 
   useEffect(() => {
     if (prefersReducedMotion()) return undefined
@@ -65,6 +65,20 @@ export default function App() {
 
       <main>
         <Hero model={model} metrics={metrics} onScrollTo={scrollTo} />
+
+        {status === 'loading' && waking ? (
+          <div className="band band--paper-deep" role="status" aria-live="polite">
+            <div className="shell">
+              <div className="notice">
+                <span className="mono">waking up the model server</span>
+                <p className="prose">
+                  The scoring API runs on a free hosting tier that sleeps when idle. The first
+                  load takes about 30 seconds; the live figures below fill in as soon as it is up.
+                </p>
+              </div>
+            </div>
+          </div>
+        ) : null}
 
         {status === 'error' && error ? (
           <div className="band band--paper-deep">

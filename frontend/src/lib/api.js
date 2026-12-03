@@ -12,9 +12,13 @@ export class ApiError extends Error {
 
 const TIMEOUT_MS = 15000
 
-async function request(path, { method = 'GET', body, signal } = {}) {
+// The hosted API runs on a free tier that sleeps when idle; the first request
+// after a sleep can take ~30s while it wakes, so the health check waits longer.
+const WAKE_TIMEOUT_MS = 60000
+
+async function request(path, { method = 'GET', body, signal, timeoutMs = TIMEOUT_MS } = {}) {
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
   if (signal) signal.addEventListener('abort', () => controller.abort(), { once: true })
 
   let response
@@ -63,7 +67,7 @@ async function request(path, { method = 'GET', body, signal } = {}) {
 }
 
 export const api = {
-  health: () => request('/api/health'),
+  health: () => request('/api/health', { timeoutMs: WAKE_TIMEOUT_MS }),
   model: () => request('/api/model'),
   metrics: () => request('/api/metrics'),
   score: (application) => request('/api/score', { method: 'POST', body: application }),
